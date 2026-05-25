@@ -224,5 +224,15 @@
       "cta": "RSVP →",
       "status": "open"
     }
+  ],
+  "rules": [
+    {
+      "title": "De Scheidsrechter",
+      "text": "De scheidsrechter heeft altijd gelijk. Als de scheidsrechter geen gelijk heeft of zijn/haar uitspraak tegen het reglement in gaat, heeft de scheidsrechter toch gelijk. "
+    },
+    {
+      "title": "Een-twee-sleutelbeen",
+      "text": "Sandro Ferrari is Sandro Salmari. "
+    }
   ]
 }

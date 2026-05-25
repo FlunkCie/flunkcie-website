@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>FlunkCie Admin</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root {
@@ -112,6 +113,7 @@ input,textarea,select{font-family:'Space Grotesk',sans-serif}
     <button class="tab-btn on" data-tab="borrels">Borrels</button>
     <button class="tab-btn" data-tab="roster">Roster</button>
     <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+    <button class="tab-btn" data-tab="regels">Regels</button>
     <button class="tab-btn" data-tab="hero">Hero Stats</button>
   </div>
   <div class="main">
@@ -155,6 +157,20 @@ input,textarea,select{font-family:'Space Grotesk',sans-serif}
         <button class="btn btn-primary" data-save="leaderboard">OPSLAAN</button>
         <span class="save-ok" id="ok-leaderboard">Opgeslagen ✓</span>
         <span class="save-err" id="err-leaderboard">Fout bij opslaan</span>
+      </div>
+    </div>
+
+    <!-- Regels -->
+    <div class="pane" id="pane-regels">
+      <div class="sec-head">
+        <div><div class="sec-title">Regels</div><div class="sec-hint">Het officiële FlunkyBall reglement — titel en tekst per regel</div></div>
+        <button class="btn btn-ghost" id="addRegel">+ REGEL TOEVOEGEN</button>
+      </div>
+      <div id="regels-list"></div>
+      <div class="save-bar">
+        <button class="btn btn-primary" data-save="rules">OPSLAAN</button>
+        <span class="save-ok" id="ok-rules">Opgeslagen ✓</span>
+        <span class="save-err" id="err-rules">Fout bij opslaan</span>
       </div>
     </div>
 
@@ -222,9 +238,11 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 async function loadAndRender() {
   const res = await fetch('/api/content');
   content = await res.json();
+  if (!content.rules) content.rules = [];
   renderBorrels();
   renderRoster();
   renderLeaderboard();
+  renderRegels();
   renderHero();
 }
 
@@ -382,6 +400,41 @@ document.getElementById('addLbRow').addEventListener('click', () => {
 });
 
 /* ══════════════════════════════════════
+   REGELS
+══════════════════════════════════════ */
+function renderRegels() {
+  const list = document.getElementById('regels-list');
+  list.innerHTML = '';
+  content.rules.forEach((r, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-label">Regel ${i + 1} — ${esc(r.title)}</span>
+        <div class="card-actions">
+          ${i > 0 ? `<button class="btn btn-ghost btn-sm" data-move-up="${i}">↑</button>` : ''}
+          ${i < content.rules.length - 1 ? `<button class="btn btn-ghost btn-sm" data-move-down="${i}">↓</button>` : ''}
+          <button class="btn btn-danger btn-sm" data-del-regel="${i}">✕ Verwijderen</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Titel</label><input data-f="title" value="${esc(r.title)}"/></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Tekst</label><textarea data-f="text">${esc(r.text)}</textarea></div>
+      </div>
+    `;
+    bindCard(card, content.rules, i);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('addRegel').addEventListener('click', () => {
+  content.rules.push({ title: 'NIEUWE REGEL', text: '' });
+  renderRegels();
+});
+
+/* ══════════════════════════════════════
    HERO STATS
 ══════════════════════════════════════ */
 function renderHero() {
@@ -414,6 +467,7 @@ function bindCard(card, arr, i) {
   card.querySelectorAll('[data-del-borrel]').forEach(b => b.addEventListener('click', () => { content.borrels.splice(i,1); renderBorrels(); }));
   card.querySelectorAll('[data-del-roster]').forEach(b => b.addEventListener('click', () => { content.roster.splice(i,1); renderRoster(); }));
   card.querySelectorAll('[data-del-lb]').forEach(b => b.addEventListener('click', () => { content.leaderboard.splice(i,1); renderLeaderboard(); }));
+  card.querySelectorAll('[data-del-regel]').forEach(b => b.addEventListener('click', () => { content.rules.splice(i,1); renderRegels(); }));
 
 
   // Move up/down
@@ -429,11 +483,12 @@ function reRender(arr) {
   if (arr === content.borrels)     renderBorrels();
   if (arr === content.leaderboard) renderLeaderboard();
   if (arr === content.roster)      renderRoster();
+  if (arr === content.rules)       renderRegels();
 }
 
 // Read all input/select/textarea values from the DOM back into content
 function collectSection(key) {
-  const paneName = key === 'heroStats' ? 'hero' : key;
+  const paneName = key === 'heroStats' ? 'hero' : key === 'rules' ? 'regels' : key;
   const pane = document.getElementById('pane-' + paneName);
   const cards = pane.querySelectorAll('.card');
 
