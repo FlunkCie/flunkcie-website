@@ -35,8 +35,8 @@
       "num": "07",
       "name": "Quirijn",
       "alias": "DE FLUNKMEISTER",
-      "role": "PRAESES · CAPITEIN",
-      "bio": "Bedacht de commissie. Begrijpt het reglement als enige volledig. Drinkt rechtshandig, schreeuwt linkshandig.",
+      "role": "FLUNKER · CAPTAIN",
+      "bio": "Begrijpt het reglement als enige volledig. Drinkt rechtshandig, schreeuwt linkshandig.",
       "photo": "/pictures/quirijn_flunkcie.png",
       "stats": {
         "flunks": 142,
@@ -49,7 +49,7 @@
       "name": "Pieter",
       "alias": "DE COÖRDINATOR",
       "role": "COÖRDINATIE · DEFENSE",
-      "bio": "Doet de logistiek. Houdt bij wie nog moet en wie al heeft. Beschikt over een spreadsheet die niemand mag zien.",
+      "bio": "Doet de logistiek. Houdt bij wie nog strafbier moet en wie al heeft. Beschikt over een spreadsheet die niemand mag zien.",
       "photo": "/pictures/pieter_flunkcie.png",
       "stats": {
         "flunks": 88,
@@ -88,7 +88,7 @@
       "name": "Valentijn",
       "alias": "DE ASPIRANT",
       "role": "ASPIRANT FLUNKCER",
-      "bio": "Nieuw bloed. Onbewezen maar veelbelovend. Heeft al twee keer gevraagd wat de regels zijn. Derde keer: boete.",
+      "bio": "Nieuw bloed. Onbewezen maar veelbelovend. Heeft al twee keer gevraagd wat de regels zijn. Derde keer: strafbier.",
       "photo": "/pictures/valentijn_flunkcie.png",
       "stats": {
         "flunks": 17,
