@@ -1,0 +1,228 @@
+{
+  "heroStats": [
+    {
+      "num": "14",
+      "lbl": "CONSECUTIVE\nVICTORIES"
+    },
+    {
+      "num": "∞",
+      "lbl": "CRATES\nBIER /WEEK"
+    },
+    {
+      "num": "5",
+      "lbl": "ATHLETES\nON ROSTER"
+    },
+    {
+      "num": "0",
+      "lbl": "DAGEN SINDS\nLAATS FLUNK"
+    }
+  ],
+  "roster": [
+    {
+      "num": "11",
+      "name": "Kraiwin",
+      "alias": "MASTERFLUNKER",
+      "role": "TOP-SCORER · STRIKER",
+      "bio": "Genoteerd in het Guinness Book of Imaginary Records voor 'meest blikken geraakt zonder oogcontact'. Eet alleen voor de borrel.",
+      "photo": "/pictures/kraiwin_flunkcie.png",
+      "stats": {
+        "flunks": 198,
+        "bpm": 9.2,
+        "accuracy": "83%"
+      }
+    },
+    {
+      "num": "07",
+      "name": "Quirijn",
+      "alias": "DE FLUNKMEISTER",
+      "role": "PRAESES · CAPITEIN",
+      "bio": "Bedacht de commissie. Begrijpt het reglement als enige volledig. Drinkt rechtshandig, schreeuwt linkshandig.",
+      "photo": "/pictures/quirijn_flunkcie.png",
+      "stats": {
+        "flunks": 142,
+        "bpm": 8.4,
+        "accuracy": "71%"
+      }
+    },
+    {
+      "num": "04",
+      "name": "Pieter",
+      "alias": "DE COÖRDINATOR",
+      "role": "COÖRDINATIE · DEFENSE",
+      "bio": "Doet de logistiek. Houdt bij wie nog moet en wie al heeft. Beschikt over een spreadsheet die niemand mag zien.",
+      "photo": "/pictures/pieter_flunkcie.png",
+      "stats": {
+        "flunks": 88,
+        "bpm": 6.1,
+        "accuracy": "64%"
+      }
+    },
+    {
+      "num": "21",
+      "name": "Quinten",
+      "alias": "DE ANDERE COÖRDINATOR",
+      "role": "COÖRDINATIE · ASSIST",
+      "bio": "Houdt de mood erin. Onthoudt alle binnenpretjes, ook die uit jaargangen waar hij niet bijhoorde. Onverwoestbaar.",
+      "photo": "/pictures/quinten_flunkcie.png",
+      "stats": {
+        "flunks": 96,
+        "bpm": 7,
+        "accuracy": "59%"
+      }
+    },
+    {
+      "num": "404",
+      "name": "Alex",
+      "alias": "DE GEEKER",
+      "role": "STATS · IT · GOALIE",
+      "bio": "Maakt de site. Bouwt de scorebord-app. Houdt de leaderboard bij. Heeft één keer 'KEEP IT COMING' in IPv6 geroepen.",
+      "photo": "/pictures/alex_flunkcie.png",
+      "stats": {
+        "flunks": 51,
+        "bpm": 4.8,
+        "accuracy": "92%"
+      }
+    },
+    {
+      "num": "13",
+      "name": "Valentijn",
+      "alias": "DE ASPIRANT",
+      "role": "ASPIRANT FLUNKCER",
+      "bio": "Nieuw bloed. Onbewezen maar veelbelovend. Heeft al twee keer gevraagd wat de regels zijn. Derde keer: boete.",
+      "photo": "/pictures/valentijn_flunkcie.png",
+      "stats": {
+        "flunks": 17,
+        "bpm": 3.9,
+        "accuracy": "47%"
+      }
+    }
+  ],
+  "leaderboard": [
+    {
+      "name": "Kraiwin",
+      "alias": "Masterflunker",
+      "flunks": 198,
+      "acc": "83%",
+      "bpm": 9.2,
+      "form": [
+        "w",
+        "w",
+        "w",
+        "w",
+        "l"
+      ]
+    },
+    {
+      "name": "Quirijn",
+      "alias": "Flunkmeister",
+      "flunks": 142,
+      "acc": "71%",
+      "bpm": 8.4,
+      "form": [
+        "w",
+        "w",
+        "l",
+        "w",
+        "w"
+      ]
+    },
+    {
+      "name": "Quinten",
+      "alias": "Coördinator",
+      "flunks": 96,
+      "acc": "59%",
+      "bpm": 7,
+      "form": [
+        "w",
+        "l",
+        "w",
+        "d",
+        "l"
+      ]
+    },
+    {
+      "name": "Pieter",
+      "alias": "Coördinator",
+      "flunks": 88,
+      "acc": "64%",
+      "bpm": 6.1,
+      "form": [
+        "l",
+        "w",
+        "w",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "name": "Alex",
+      "alias": "Geeker",
+      "flunks": 51,
+      "acc": "92%",
+      "bpm": 4.8,
+      "form": [
+        "w",
+        "w",
+        "w",
+        "w",
+        "w"
+      ]
+    },
+    {
+      "name": "Sandro Ferrari",
+      "alias": "Gastspeler · onaangekondigd",
+      "flunks": "??",
+      "acc": "—",
+      "bpm": "∞",
+      "form": [
+        "d",
+        "d",
+        "d",
+        "d",
+        "d"
+      ]
+    }
+  ],
+  "borrels": [
+    {
+      "day": "07",
+      "month": "JUN",
+      "name": "KICK-OFF BORREL",
+      "desc": "Officiële opening seizoen. Eerste blik vrijdagmiddag 17:00. Verplichte aanwezigheid.",
+      "time": "17:00",
+      "loc": "Sociëteit AEGEE",
+      "cta": "RSVP →",
+      "status": "open"
+    },
+    {
+      "day": "21",
+      "month": "JUN",
+      "name": "FLUNKYBALL TOERNOOI '26",
+      "desc": "Het jaarlijkse toernooi. Vier teams. Eén winnaar. Drie ambulances stand-by.",
+      "time": "14:00",
+      "loc": "Park, ergens",
+      "cta": "INSCHRIJVEN →",
+      "status": "open"
+    },
+    {
+      "day": "04",
+      "month": "JUL",
+      "name": "BUZZBALLZ NIGHT",
+      "desc": "Drie smaken. Geen excuses. Sterk afgeraden. Verplicht voor leden.",
+      "time": "20:00",
+      "loc": "Onbekend (volgt)",
+      "cta": "VOL",
+      "status": "sold"
+    },
+    {
+      "day": "12",
+      "month": "SEP",
+      "name": "RECONSTITUTIE-BORREL",
+      "desc": "Constitutie van het nieuwe seizoen. Sandro is uitgenodigd. We hopen op het beste.",
+      "time": "19:00",
+      "loc": "Geheim",
+      "cta": "RSVP →",
+      "status": "open"
+    }
+  ]
+}

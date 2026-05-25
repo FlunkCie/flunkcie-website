@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>FlunkCie Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bier:#F5B800; --night:#0B0B0E; --slab:#16161C; --slab2:#1E1E26;
+  --line:rgba(245,184,0,.18); --line2:rgba(245,184,0,.35);
+  --foam:#FFF1C2; --dim:rgba(255,241,194,.5);
+  --red:#FF3B30; --green:#29D87B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--foam);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.5}
+input,textarea,select{font-family:'Space Grotesk',sans-serif}
+
+/* ── Login ── */
+#login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.login-logo{font-family:'Anton',sans-serif;font-size:52px;color:var(--bier);letter-spacing:.02em}
+.login-sub{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.login-form{display:flex}
+.login-form input{background:var(--slab);border:1px solid var(--line2);color:var(--foam);font-family:'JetBrains Mono',monospace;font-size:14px;padding:12px 16px;border-right:none;outline:none;width:240px}
+.login-form input:focus{border-color:var(--bier)}
+.login-form button{background:var(--bier);color:var(--night);border:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:12px 20px;cursor:pointer;font-weight:700}
+.login-form button:hover{background:#FFD93D}
+#login-err{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.1em;min-height:16px}
+
+/* ── Shell ── */
+#app{display:none;flex-direction:column;min-height:100vh}
+#app.on{display:flex}
+.topbar{background:var(--slab);border-bottom:1px solid var(--line);padding:14px 32px;display:flex;align-items:center;gap:16px}
+.topbar-logo{font-family:'Anton',sans-serif;font-size:22px;color:var(--bier)}
+.topbar-sub{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.topbar-site{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-decoration:none;border:1px solid var(--line);padding:6px 12px}
+.topbar-site:hover{color:var(--bier);border-color:var(--bier)}
+.topbar-logout{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:none;border:1px solid var(--line);padding:6px 12px;cursor:pointer}
+.topbar-logout:hover{color:var(--red);border-color:var(--red)}
+
+.tabs-bar{background:var(--slab);border-bottom:1px solid var(--line);padding:0 32px;display:flex;gap:0}
+.tab-btn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:14px 18px;background:none;border:none;border-bottom:2px solid transparent;color:var(--dim);cursor:pointer;transition:color .15s,border-color .15s}
+.tab-btn:hover{color:var(--foam)}
+.tab-btn.on{color:var(--bier);border-bottom-color:var(--bier)}
+
+.main{flex:1;padding:36px 32px;max-width:1000px}
+.pane{display:none}.pane.on{display:block}
+
+/* ── Section head ── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.sec-title{font-family:'Anton',sans-serif;font-size:30px;text-transform:uppercase;letter-spacing:.01em}
+.sec-hint{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--dim);margin-top:4px}
+
+/* ── Buttons ── */
+.btn{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px;cursor:pointer;font-weight:700;border:none;transition:background .15s,color .15s,transform .1s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn-primary{background:var(--bier);color:var(--night)}.btn-primary:hover{background:#FFD93D}
+.btn-ghost{background:transparent;color:var(--bier);border:1px solid var(--bier)}.btn-ghost:hover{background:var(--bier);color:var(--night)}
+.btn-danger{background:transparent;color:var(--red);border:1px solid rgba(255,59,48,.3)}.btn-danger:hover{background:var(--red);color:#fff}
+.btn-sm{padding:5px 10px;font-size:10px}
+
+/* ── Cards ── */
+.card{background:var(--slab);border:1px solid var(--line);padding:20px 22px;margin-bottom:10px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--bier)}
+.card-actions{display:flex;gap:8px}
+
+/* ── Form grid ── */
+.row{display:grid;gap:14px;margin-bottom:12px}
+.col2{grid-template-columns:1fr 1fr}
+.col3{grid-template-columns:1fr 1fr 1fr}
+.col4{grid-template-columns:1fr 1fr 1fr 1fr}
+.col5{grid-template-columns:1fr 1fr 1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.field input,.field textarea,.field select{background:var(--slab2);border:1px solid var(--line);color:var(--foam);font-size:14px;padding:8px 11px;outline:none;border-radius:2px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--bier)}
+.field textarea{resize:vertical;min-height:64px}
+.field select option{background:var(--slab2)}
+.mono-input{font-family:'JetBrains Mono',monospace!important}
+
+/* ── Save bar ── */
+.save-bar{display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.save-ok{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--green);opacity:0;transition:opacity .3s}
+.save-ok.show{opacity:1}
+.save-err{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--red);opacity:0;transition:opacity .3s}
+.save-err.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="login">
+  <div class="login-logo">FC<span style="color:var(--foam)">™</span></div>
+  <div class="login-sub">FlunkCie Admin Panel</div>
+  <form class="login-form" id="loginForm">
+    <input type="password" id="pwInput" placeholder="Wachtwoord" autocomplete="current-password"/>
+    <button type="submit">INLOGGEN →</button>
+  </form>
+  <div id="login-err"></div>
+</div>
+
+<!-- App shell -->
+<div id="app">
+  <div class="topbar">
+    <span class="topbar-logo">FlunkCie™</span>
+    <span class="topbar-sub">Admin Panel</span>
+    <a class="topbar-site" href="/" target="_blank">← Bekijk site</a>
+    <button class="topbar-logout" id="logoutBtn">Uitloggen</button>
+  </div>
+  <div class="tabs-bar">
+    <button class="tab-btn on" data-tab="borrels">Borrels</button>
+    <button class="tab-btn" data-tab="roster">Roster</button>
+    <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+    <button class="tab-btn" data-tab="hero">Hero Stats</button>
+  </div>
+  <div class="main">
+
+    <!-- Borrels -->
+    <div class="pane on" id="pane-borrels">
+      <div class="sec-head">
+        <div><div class="sec-title">Borrels</div><div class="sec-hint">Evenementen in de kalender — datum, naam, locatie, status</div></div>
+        <button class="btn btn-ghost" id="addBorrel">+ BORREL TOEVOEGEN</button>
+      </div>
+      <div id="borrels-list"></div>
+      <div class="save-bar">
+        <button class="btn btn-primary" data-save="borrels">OPSLAAN</button>
+        <span class="save-ok" id="ok-borrels">Opgeslagen ✓</span>
+        <span class="save-err" id="err-borrels">Fout bij opslaan</span>
+      </div>
+    </div>
+
+    <!-- Roster -->
+    <div class="pane" id="pane-roster">
+      <div class="sec-head">
+        <div><div class="sec-title">Roster</div><div class="sec-hint">Spelers, aliassen, rollen en stats</div></div>
+        <button class="btn btn-ghost" id="addMember">+ LID TOEVOEGEN</button>
+      </div>
+      <div id="roster-list"></div>
+      <div class="save-bar">
+        <button class="btn btn-primary" data-save="roster">OPSLAAN</button>
+        <span class="save-ok" id="ok-roster">Opgeslagen ✓</span>
+        <span class="save-err" id="err-roster">Fout bij opslaan</span>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="pane" id="pane-leaderboard">
+      <div class="sec-head">
+        <div><div class="sec-title">Leaderboard</div><div class="sec-hint">Ranking, stats en recente vorm per atleet</div></div>
+        <button class="btn btn-ghost" id="addLbRow">+ RIJ TOEVOEGEN</button>
+      </div>
+      <div id="leaderboard-list"></div>
+      <div class="save-bar">
+        <button class="btn btn-primary" data-save="leaderboard">OPSLAAN</button>
+        <span class="save-ok" id="ok-leaderboard">Opgeslagen ✓</span>
+        <span class="save-err" id="err-leaderboard">Fout bij opslaan</span>
+      </div>
+    </div>
+
+    <!-- Hero stats -->
+    <div class="pane" id="pane-hero">
+      <div class="sec-head">
+        <div><div class="sec-title">Hero Stats</div><div class="sec-hint">De vier grote getallen op de homepage</div></div>
+      </div>
+      <div id="hero-list"></div>
+      <div class="save-bar">
+        <button class="btn btn-primary" data-save="heroStats">OPSLAAN</button>
+        <span class="save-ok" id="ok-heroStats">Opgeslagen ✓</span>
+        <span class="save-err" id="err-heroStats">Fout bij opslaan</span>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<script>
+let pw = '';
+let content = {};
+
+/* ── Auth ── */
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  pw = document.getElementById('pwInput').value.trim();
+  const err = document.getElementById('login-err');
+  err.textContent = '';
+  try {
+    // Verify by attempting a no-op save
+    const res = await fetch('/api/content', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-password': pw },
+      body: JSON.stringify(await (await fetch('/api/content')).json())
+    });
+    if (res.status === 401) { err.textContent = 'Verkeerd wachtwoord.'; return; }
+    await loadAndRender();
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('app').classList.add('on');
+  } catch {
+    err.textContent = 'Kan server niet bereiken.';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  pw = '';
+  document.getElementById('app').classList.remove('on');
+  document.getElementById('login').style.display = 'flex';
+  document.getElementById('pwInput').value = '';
+});
+
+/* ── Tabs ── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById('pane-' + btn.dataset.tab).classList.add('on');
+  });
+});
+
+/* ── Load & Render ── */
+async function loadAndRender() {
+  const res = await fetch('/api/content');
+  content = await res.json();
+  renderBorrels();
+  renderRoster();
+  renderLeaderboard();
+  renderHero();
+}
+
+/* ── Save ── */
+document.querySelectorAll('[data-save]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const key = btn.dataset.save;
+    collectSection(key);
+    try {
+      const res = await fetch('/api/content', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-password': pw },
+        body: JSON.stringify(content)
+      });
+      if (res.ok) flash('ok', key);
+      else flash('err', key);
+    } catch { flash('err', key); }
+  });
+});
+
+function flash(type, key) {
+  const el = document.getElementById((type === 'ok' ? 'ok-' : 'err-') + key);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+/* ══════════════════════════════════════
+   BORRELS
+══════════════════════════════════════ */
+function renderBorrels() {
+  const list = document.getElementById('borrels-list');
+  list.innerHTML = '';
+  content.borrels.forEach((b, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-label">Borrel ${i + 1}</span>
+        <div class="card-actions">
+          ${i > 0 ? `<button class="btn btn-ghost btn-sm" data-move-up="${i}">↑</button>` : ''}
+          ${i < content.borrels.length - 1 ? `<button class="btn btn-ghost btn-sm" data-move-down="${i}">↓</button>` : ''}
+          <button class="btn btn-danger btn-sm" data-del-borrel="${i}">✕ Verwijderen</button>
+        </div>
+      </div>
+      <div class="row col4">
+        <div class="field"><label>Dag</label><input class="mono-input" data-f="day" value="${b.day}"/></div>
+        <div class="field"><label>Maand (3 letters)</label><input class="mono-input" data-f="month" value="${b.month}"/></div>
+        <div class="field"><label>Tijd</label><input class="mono-input" data-f="time" value="${b.time}"/></div>
+        <div class="field"><label>Status</label>
+          <select data-f="status">
+            <option value="open" ${b.status==='open'?'selected':''}>Open</option>
+            <option value="sold" ${b.status==='sold'?'selected':''}>Vol / Sold out</option>
+          </select>
+        </div>
+      </div>
+      <div class="row col2">
+        <div class="field"><label>Naam evenement</label><input data-f="name" value="${esc(b.name)}"/></div>
+        <div class="field"><label>Locatie</label><input data-f="loc" value="${esc(b.loc)}"/></div>
+      </div>
+      <div class="row col2">
+        <div class="field"><label>Beschrijving</label><textarea data-f="desc">${esc(b.desc)}</textarea></div>
+        <div class="field"><label>Knoptekst (CTA)</label><input data-f="cta" value="${esc(b.cta)}"/></div>
+      </div>
+    `;
+    bindCard(card, content.borrels, i);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('addBorrel').addEventListener('click', () => {
+  content.borrels.push({ day:'01', month:'JAN', name:'NIEUWE BORREL', desc:'', time:'17:00', loc:'', cta:'RSVP →', status:'open' });
+  renderBorrels();
+});
+
+/* ══════════════════════════════════════
+   ROSTER
+══════════════════════════════════════ */
+function renderRoster() {
+  const list = document.getElementById('roster-list');
+  list.innerHTML = '';
+  content.roster.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-label">#${p.num} — ${p.name}</span>
+        <div class="card-actions">
+          ${i > 0 ? `<button class="btn btn-ghost btn-sm" data-move-up="${i}">↑</button>` : ''}
+          ${i < content.roster.length - 1 ? `<button class="btn btn-ghost btn-sm" data-move-down="${i}">↓</button>` : ''}
+          <button class="btn btn-danger btn-sm" data-del-roster="${i}">✕ Verwijderen</button>
+        </div>
+      </div>
+      <div class="row col4">
+        <div class="field"><label>Rugnummer</label><input class="mono-input" data-f="num" value="${esc(p.num)}"/></div>
+        <div class="field"><label>Naam</label><input data-f="name" value="${esc(p.name)}"/></div>
+        <div class="field"><label>Alias</label><input data-f="alias" value="${esc(p.alias)}"/></div>
+        <div class="field"><label>Rol</label><input data-f="role" value="${esc(p.role)}"/></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Bio</label><textarea data-f="bio">${esc(p.bio)}</textarea></div>
+      </div>
+      <div class="row col3">
+        <div class="field"><label>Flunks YTD</label><input class="mono-input" data-f="stats.flunks" value="${p.stats.flunks}"/></div>
+        <div class="field"><label>BPM</label><input class="mono-input" data-f="stats.bpm" value="${p.stats.bpm}"/></div>
+        <div class="field"><label>Accuracy</label><input class="mono-input" data-f="stats.accuracy" value="${esc(p.stats.accuracy)}"/></div>
+      </div>
+    `;
+    bindCard(card, content.roster, i);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('addMember').addEventListener('click', () => {
+  content.roster.push({ num:'00', name:'NIEUW LID', alias:'ALIAS', role:'ROL', bio:'', stats:{ flunks:0, bpm:0, accuracy:'0%' } });
+  renderRoster();
+});
+
+/* ══════════════════════════════════════
+   LEADERBOARD
+══════════════════════════════════════ */
+function renderLeaderboard() {
+  const list = document.getElementById('leaderboard-list');
+  list.innerHTML = '';
+  content.leaderboard.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-label">#${i+1} — ${p.name}</span>
+        <div class="card-actions">
+          ${i > 0 ? `<button class="btn btn-ghost btn-sm" data-move-up="${i}">↑</button>` : ''}
+          ${i < content.leaderboard.length - 1 ? `<button class="btn btn-ghost btn-sm" data-move-down="${i}">↓</button>` : ''}
+          <button class="btn btn-danger btn-sm" data-del-lb="${i}">✕ Verwijderen</button>
+        </div>
+      </div>
+      <div class="row col4">
+        <div class="field"><label>Naam</label><input data-f="name" value="${esc(p.name)}"/></div>
+        <div class="field"><label>Alias</label><input data-f="alias" value="${esc(p.alias)}"/></div>
+        <div class="field"><label>Flunks</label><input class="mono-input" data-f="flunks" value="${p.flunks}"/></div>
+        <div class="field"><label>Accuracy</label><input class="mono-input" data-f="acc" value="${esc(p.acc)}"/></div>
+      </div>
+      <div class="row col2">
+        <div class="field"><label>BPM</label><input class="mono-input" data-f="bpm" value="${p.bpm}"/></div>
+        <div class="field"><label>Vorm (5 letters: w/l/d)</label><input class="mono-input" data-f="form" value="${p.form.join('')}"/></div>
+      </div>
+    `;
+    bindCard(card, content.leaderboard, i);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('addLbRow').addEventListener('click', () => {
+  content.leaderboard.push({ name:'NIEUWE SPELER', alias:'', flunks:0, acc:'0%', bpm:0, form:['d','d','d','d','d'] });
+  renderLeaderboard();
+});
+
+/* ══════════════════════════════════════
+   HERO STATS
+══════════════════════════════════════ */
+function renderHero() {
+  const list = document.getElementById('hero-list');
+  list.innerHTML = '';
+  content.heroStats.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header"><span class="card-label">Stat ${i + 1}</span></div>
+      <div class="row col2">
+        <div class="field"><label>Getal / Symbool</label><input class="mono-input" data-f="num" value="${esc(s.num)}"/></div>
+        <div class="field"><label>Label (gebruik \\n voor nieuwe regel)</label><input data-f="lbl" value="${esc(s.lbl)}"/></div>
+      </div>
+    `;
+    bindCard(card, content.heroStats, i);
+    list.appendChild(card);
+  });
+}
+
+
+
+/* ══════════════════════════════════════
+   SHARED HELPERS
+══════════════════════════════════════ */
+
+// Bind inputs/selects inside a card to the data object at arr[i]
+function bindCard(card, arr, i) {
+  // Delete buttons
+  card.querySelectorAll('[data-del-borrel]').forEach(b => b.addEventListener('click', () => { content.borrels.splice(i,1); renderBorrels(); }));
+  card.querySelectorAll('[data-del-roster]').forEach(b => b.addEventListener('click', () => { content.roster.splice(i,1); renderRoster(); }));
+  card.querySelectorAll('[data-del-lb]').forEach(b => b.addEventListener('click', () => { content.leaderboard.splice(i,1); renderLeaderboard(); }));
+
+
+  // Move up/down
+  card.querySelectorAll('[data-move-up]').forEach(b => {
+    b.addEventListener('click', () => { [arr[i-1], arr[i]] = [arr[i], arr[i-1]]; reRender(arr); });
+  });
+  card.querySelectorAll('[data-move-down]').forEach(b => {
+    b.addEventListener('click', () => { [arr[i], arr[i+1]] = [arr[i+1], arr[i]]; reRender(arr); });
+  });
+}
+
+function reRender(arr) {
+  if (arr === content.borrels)     renderBorrels();
+  if (arr === content.leaderboard) renderLeaderboard();
+  if (arr === content.roster)      renderRoster();
+}
+
+// Read all input/select/textarea values from the DOM back into content
+function collectSection(key) {
+  const paneName = key === 'heroStats' ? 'hero' : key;
+  const pane = document.getElementById('pane-' + paneName);
+  const cards = pane.querySelectorAll('.card');
+
+  cards.forEach((card, i) => {
+    const obj = content[key][i];
+    if (!obj) return;
+    card.querySelectorAll('[data-f]').forEach(el => {
+      const f = el.dataset.f;
+      let val = el.value;
+      // Coerce numeric fields
+      if (['flunks','bpm'].includes(f) && !isNaN(val) && val !== '') val = Number(val);
+      if (['w','h'].includes(f)) val = Number(val);
+      // Form field: string → array
+      if (f === 'form') { val = val.toLowerCase().replace(/[^wld]/g,'').slice(0,5).split(''); }
+      // Nested fields like stats.flunks
+      if (f.includes('.')) {
+        const [parent, child] = f.split('.');
+        if (!obj[parent]) obj[parent] = {};
+        let cv = el.value;
+        if (!isNaN(cv) && cv !== '') cv = Number(cv);
+        obj[parent][child] = cv;
+      } else {
+        obj[f] = val;
+      }
+    });
+  });
+}
+
+function esc(str) {
+  return String(str ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+</body>
+</html>

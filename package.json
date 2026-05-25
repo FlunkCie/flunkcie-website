@@ -1,0 +1,14 @@
+{
+  "name": "flunkcie-website",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "docker:build": "docker build -t flunkcie .",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

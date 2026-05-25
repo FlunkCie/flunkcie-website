@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:3000"
+    restart: unless-stopped
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-flunkcie}
+    volumes:
+      - ./content.json:/app/content.json
+      - ./pictures:/app/pictures

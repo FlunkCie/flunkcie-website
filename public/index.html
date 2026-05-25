@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FlunkCie — AEGEE-Amsterdam · Keep it coming.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===================== TICKER ===================== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>KEEP IT COMING</span><span class="dot">●</span>
+    <span>SEIZOEN '25 / '26</span><span class="dot">●</span>
+    <span>AEGEE-AMSTERDAM</span><span class="dot">●</span>
+    <span>OFFICIAL FLUNKYBALL DIVISIE</span><span class="dot">●</span>
+    <span>SPONSORED BY DORST</span><span class="dot">●</span>
+    <span>NU MET 100% MEER BUZZBALLZ</span><span class="dot">●</span>
+    <span>KEEP IT COMING</span><span class="dot">●</span>
+    <span>SEIZOEN '25 / '26</span><span class="dot">●</span>
+    <span>AEGEE-AMSTERDAM</span><span class="dot">●</span>
+    <span>OFFICIAL FLUNKYBALL DIVISIE</span><span class="dot">●</span>
+    <span>SPONSORED BY DORST</span><span class="dot">●</span>
+    <span>NU MET 100% MEER BUZZBALLZ</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <a class="nav__logo" href="#top">
+    <span class="nav__crest" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="32" height="32">
+        <rect x="2" y="2" width="36" height="36" rx="4" fill="#0B0B0E" stroke="#F5B800" stroke-width="2"/>
+        <text x="20" y="27" text-anchor="middle" font-family="Anton" font-size="22" fill="#F5B800">FC</text>
+      </svg>
+    </span>
+    <span class="nav__name">FlunkCie<span class="nav__tm">™</span></span>
+  </a>
+  <nav class="nav__links">
+    <a href="#roster">Roster</a>
+    <a href="#stats">Stats</a>
+    <a href="#borrels">Borrels</a>
+    <a href="#regels">Regels</a>
+
+    <a href="#minigame">Mini-game</a>
+    <a href="#hymne">Hymne</a>
+    <a href="#locaties">Locaties</a>
+  </nav>
+  <div class="nav__live">
+    <span class="live-dot"></span>
+    <span class="nav__live-label">LIVE</span>
+    <span class="nav__live-count" id="liveBuzz">0</span>
+    <span class="nav__live-unit">BUZZBALLZ VANDAAG</span>
+  </div>
+  <button class="nav__hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero__pre">
+    <span>EST. MMXXIV</span>
+    <span class="sep">·</span>
+    <span>AEGEE-AMSTERDAM</span>
+    <span class="sep">·</span>
+    <span>OFFICIAL COMMITTEE №07</span>
+  </div>
+
+  <h1 class="hero__title">
+    <span class="hero__word">FLUNK</span><span class="hero__word hero__word--accent">CIE</span>
+  </h1>
+
+  <p class="hero__tag">KEEP IT <span class="hero__tag-accent">COMING.</span></p>
+
+  <div class="hero__strap" id="heroStrap"></div>
+
+  <div class="hero__arrow">▼ SCROLL ▼</div>
+</section>
+
+<!-- ===================== MANIFEST ===================== -->
+<section class="manifest">
+  <div class="manifest__col manifest__col--label">
+    <span class="kicker">§01 — Manifest</span>
+  </div>
+  <div class="manifest__col manifest__col--text">
+    <p class="manifest__lead">
+      De <strong>FlunkCie</strong> is geen commissie. Het is een <em>leefstijl</em>,
+      een trainingsregime en — volgens onze advocaat — een vorm van
+      <span class="strike">topsport</span> hoge cultuur.
+    </p>
+    <p>
+      Wij flunken niet voor de roem. Wij flunken voor het ambacht.
+      Voor de zoete klank van blik op blik. Voor de stilte
+      vlak voordat iemand "<strong>KEEP IT COMING</strong>" schreeuwt.
+    </p>
+    <p>
+      Onze missie: dit jaar minstens <strong>één</strong> AEGEE-er
+      laten zien dat een BuzzBallz géén lunchdrank is.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== ROSTER ===================== -->
+<section class="section" id="roster">
+  <div class="section__head">
+    <span class="kicker">§02 — Roster '25/'26</span>
+    <h2 class="section__title">DE <span class="accent">LINE-UP</span></h2>
+    <p class="section__sub">Vijf atleten. Eén missie. Geen lever.</p>
+  </div>
+
+  <div class="roster" id="rosterGrid">
+    <!-- cards injected by JS -->
+  </div>
+</section>
+
+<!-- ===================== SEASON STATS ===================== -->
+<section class="section section--dark" id="stats">
+  <div class="section__head">
+    <span class="kicker">§03 — Season Stats</span>
+    <h2 class="section__title">LEADER<span class="accent">BOARD</span></h2>
+    <p class="section__sub">Realtime data uit de FlunkCie® High-Performance Lab.<br/>
+    <span class="mono dim">Laatste sync: vandaag · 04:17 · in een Uber</span></p>
+  </div>
+
+  <div class="board">
+    <div class="board__head">
+      <span>#</span><span>ATHLETE</span><span class="right">FLUNKS</span>
+      <span class="right acc-col">ACCURACY</span><span class="right bpm-col">BPM*</span><span class="right form-col">FORM</span>
+    </div>
+    <div class="board__rows" id="boardRows"></div>
+    <div class="board__foot mono dim">
+      * BPM = Bier Per Minuut · piekwaarde gemeten tijdens kick-off borrel
+    </div>
+  </div>
+
+  <div class="hofs">
+    <div class="hof">
+      <span class="kicker">SEASON MVP</span>
+      <h3 class="hof__name">Kraiwin "Het Beest" Sukhumthammarat</h3>
+      <p class="hof__quote">"Ik mis nooit. Behalve mijn ouders, soms."</p>
+    </div>
+    <div class="hof">
+      <span class="kicker">ROOKIE OF THE YEAR</span>
+      <h3 class="hof__name">Pieter</h3>
+      <p class="hof__quote">"Wist niet eens dat dit een commissie was. Toch op de foto gegaan."</p>
+    </div>
+    <div class="hof hof--legend">
+      <span class="kicker">ETERNAL HALL OF FAME</span>
+      <h3 class="hof__name">Sandro Ferrari</h3>
+      <p class="hof__quote">"De man, de mythe, de reden dat we boetes uitdelen.<br/>
+      Onaangekondigde flunk-zone-betreder sinds dag één."</p>
+      <span class="hof__badge">#00 · CAPO ETERNO</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BORRELS ===================== -->
+<section class="section" id="borrels">
+  <div class="section__head">
+    <span class="kicker">§04 — Aankomende Wedstrijden</span>
+    <h2 class="section__title">DE <span class="accent">KALENDER</span></h2>
+    <p class="section__sub">Verplicht voor leden. Aanbevolen voor iedereen met een lever in goede staat.</p>
+  </div>
+  <div class="borrels" id="borrelsList"></div>
+</section>
+
+<!-- ===================== REGELS ===================== -->
+<section class="section section--dark" id="regels">
+  <div class="section__head">
+    <span class="kicker">§05 — Het Reglement</span>
+    <h2 class="section__title">FLUNKYBALL · <span class="accent">DE REGELS</span></h2>
+    <p class="section__sub">Geratificeerd door de FlunkCie. Niet onderhandelbaar.</p>
+  </div>
+
+  <ol class="rules">
+    <li>
+      <span class="rules__num">01</span>
+      <h4>De Opstelling</h4>
+      <p>Twee teams. Twee biertjes (open). Eén blik in het midden. Lineaire afstand: <span class="mono">±5 stappen</span>. Schuine afstand: <span class="mono">discutabel</span>.</p>
+    </li>
+    <li>
+      <span class="rules__num">02</span>
+      <h4>De Worp</h4>
+      <p>Eén bal. Onderhands. Het is een sport, geen oorlog. (Maar wel een beetje.)</p>
+    </li>
+    <li>
+      <span class="rules__num">03</span>
+      <h4>De Flunk</h4>
+      <p>Blik valt → jouw team begint te drinken. Rennen. Het blik weer rechtop zetten. Roepen: <strong>"STOP!"</strong>. Tegenstander stopt. Wie minder bier over heeft wint deze worp.</p>
+    </li>
+    <li>
+      <span class="rules__num">04</span>
+      <h4>"Keep it coming"</h4>
+      <p>Als één teamlid het uitroept moet het hele veld door. Drie keer per wedstrijd. Wie verkeerd telt drinkt door.</p>
+    </li>
+    <li>
+      <span class="rules__num">05</span>
+      <h4>De BuzzBallz-clausule</h4>
+      <p>Bij gelijkspel: shoot-out met BuzzBallz. Iedereen die "het is toch frisdrank?" zegt is automatisch gediskwalificeerd.</p>
+    </li>
+    <li>
+      <span class="rules__num">06</span>
+      <h4>De Sandro-regel</h4>
+      <p>Wie het veld betreedt zonder aankondiging tijdens een lopend potje: boete. Eén Buzz. Niet onderhandelbaar.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ===================== MINI-GAME ===================== -->
+<section class="section section--dark" id="minigame">
+  <div class="section__head">
+    <span class="kicker">§07 — Tryouts</span>
+    <h2 class="section__title">DE <span class="accent">FLUNK-O-METER</span></h2>
+    <p class="section__sub">Wil jij bij de FlunkCie? Klik <strong>FLUNK</strong> wanneer de bal precies op het blik staat. Tien worpen. Geen drugs.</p>
+  </div>
+
+  <div class="game">
+    <div class="game__hud">
+      <div class="game__stat"><span class="game__stat-lbl">WORP</span><span class="game__stat-val" id="gShot">0/10</span></div>
+      <div class="game__stat"><span class="game__stat-lbl">HITS</span><span class="game__stat-val" id="gHits">0</span></div>
+      <div class="game__stat"><span class="game__stat-lbl">STREAK</span><span class="game__stat-val" id="gStreak">0</span></div>
+      <div class="game__stat game__stat--rank"><span class="game__stat-lbl">RANK</span><span class="game__stat-val" id="gRank">—</span></div>
+    </div>
+    <div class="game__field" id="gField">
+      <div class="game__bar"></div>
+      <div class="game__zone"></div>
+      <div class="game__target" aria-hidden="true">
+        <svg viewBox="0 0 60 90" width="50" height="75">
+          <rect x="6" y="6" width="48" height="78" rx="3" fill="#F5B800" stroke="#0B0B0E" stroke-width="2"/>
+          <rect x="10" y="20" width="40" height="22" fill="#0B0B0E"/>
+          <text x="30" y="36" text-anchor="middle" font-family="Anton" font-size="11" fill="#F5B800">BIER</text>
+          <text x="30" y="60" text-anchor="middle" font-family="Anton" font-size="7" fill="#0B0B0E">FLUNK%</text>
+        </svg>
+      </div>
+      <div class="game__ball" id="gBall" aria-hidden="true"></div>
+      <div class="game__overlay" id="gOverlay">
+        <div class="game__overlay-inner">
+          <h3>TRYOUT FINISHED</h3>
+          <p class="game__final" id="gFinal"></p>
+          <p class="game__verdict mono" id="gVerdict"></p>
+          <button class="btn" id="gRestart">NOG EEN POTJE →</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn--big" id="gFlunk">FLUNK!</button>
+    <p class="game__hint mono dim">Tip: spatiebalk werkt ook. Iedere keer dat je raakt gaat de bal sneller. Iedereen onder 4/10 mag onze Buzz vasthouden tijdens de borrel.</p>
+  </div>
+</section>
+
+<!-- ===================== HYMNE ===================== -->
+<section class="section" id="hymne">
+  <div class="section__head">
+    <span class="kicker">§08 — Het Clubhymne</span>
+    <h2 class="section__title">THEME <span class="accent">SONG</span></h2>
+    <p class="section__sub">Officieel vastgesteld door de FlunkCie in een stemming die niemand meer volledig herinnert.</p>
+  </div>
+  <div class="hymne">
+    <div class="hymne__info">
+      <p class="hymne__artist mono">TIËSTO × KAROL G</p>
+      <h3 class="hymne__name">Baila De Gasolina</h3>
+      <p class="hymne__sub mono dim">Hardstyle Remix · Officieel Hymne FlunkCie · Seizoen '25/'26</p>
+      <p class="hymne__desc">
+        Wanneer dit nummer begint, leg je je biertje neer. Je staat op.
+        Je beweegt. Geen uitzonderingen, geen excuses, geen "ik ken het niet".
+        Bij de drop: iedereen schreeuwt <strong>"KEEP IT COMING"</strong>.
+        Sandro Ferrari hoeft niet mee te doen — hij heeft zijn eigen clausule.
+      </p>
+      <div class="hymne__tags">
+        <span class="hymne__tag">BPM: 150+</span>
+        <span class="hymne__tag">VERPLICHT</span>
+        <span class="hymne__tag accent">OFFICIEEL VASTGESTELD</span>
+      </div>
+    </div>
+    <div class="hymne__player">
+      <iframe
+        src="https://open.spotify.com/embed/track/1EHUaXrI4iKIPz2RvGyWX7?utm_source=generator&theme=0"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Baila De Gasolina – FlunkCie Hymne">
+      </iframe>
+      <p class="hymne__disclaimer mono dim">
+        ↑ Klik op play. Nee, nu. Ja, ook al ben je op je werk.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOCATIES ===================== -->
+<section class="section section--dark" id="locaties">
+  <div class="section__head">
+    <span class="kicker">§09 — Speellocaties</span>
+    <h2 class="section__title">DE <span class="accent">KAART</span></h2>
+    <p class="section__sub">Goedgekeurde FlunkCie-locaties. Gecureerd. Getest. Goedgekeurd door iemand die er op het moment zelf niet meer helemaal bij was.</p>
+  </div>
+  <div class="locaties">
+    <div class="locaties__card">
+      <div class="locaties__icon" aria-hidden="true">
+        <svg viewBox="0 0 64 80" width="48" height="60">
+          <path d="M32 4 C18 4 8 15 8 28 C8 46 32 76 32 76 C32 76 56 46 56 28 C56 15 46 4 32 4Z" fill="#F5B800" stroke="#0B0B0E" stroke-width="2"/>
+          <circle cx="32" cy="28" r="9" fill="#0B0B0E"/>
+        </svg>
+      </div>
+      <div class="locaties__text">
+        <h3 class="locaties__title">FlunkCie Locatielijst</h3>
+        <p class="locaties__desc">Alle locaties waar we ooit hebben geflunkt, nog willen flunken, of niet meer mogen terugkomen. Opgeslagen in Google Maps voor maximale operationele efficiëntie.</p>
+        <div class="locaties__meta mono dim">
+          <span>● Geselecteerde locaties</span>
+          <span>● Amsterdam &amp; omgeving</span>
+          <span>● Altijd up-to-date</span>
+        </div>
+      </div>
+      <a class="locaties__cta" href="https://maps.app.goo.gl/TVku3dXSpcEkBfr88" target="_blank" rel="noopener">
+        <span class="locaties__cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </span>
+        OPEN DE KAART
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KEEP IT COMING WALL ===================== -->
+<section class="kicwall" id="kicwall">
+  <div class="kicwall__inner">
+    <p class="kicwall__pre">ONS MOTTO. ONS GEBED. ONS PROBLEEM.</p>
+    <h2 class="kicwall__big">KEEP&nbsp;IT&nbsp;COMING.</h2>
+    <button class="btn btn--ghost" id="kicBtn">ZEG HET ZELF ↦</button>
+    <p class="kicwall__count mono"><span id="kicCount">0</span>× gezegd op deze pagina</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="foot">
+  <div class="foot__row">
+    <div class="foot__brand">
+      <span class="foot__crest" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <rect x="2" y="2" width="36" height="36" rx="4" fill="#F5B800" stroke="#0B0B0E" stroke-width="2"/>
+          <text x="20" y="27" text-anchor="middle" font-family="Anton" font-size="22" fill="#0B0B0E">FC</text>
+        </svg>
+      </span>
+      <div>
+        <p class="foot__name">FlunkCie<span class="nav__tm">™</span></p>
+        <p class="foot__sub mono">een (semi-)officiële commissie · AEGEE-Amsterdam</p>
+      </div>
+    </div>
+    <div class="foot__cols">
+      <div>
+        <h5>BESTUUR</h5>
+        <p>Quirijn · Flunkmeister</p>
+        <p>Kraiwin · Masterflunker</p>
+        <p>Pieter · Coördinator</p>
+        <p>Quinten · Coördinator</p>
+        <p>Alex · Geeker</p>
+      </div>
+      <div>
+        <h5>CONTACT</h5>
+        <p>flunkcie@aegee-amsterdam.nl</p>
+        <p>kantoor: aan de bar, links</p>
+        <p>spreekuur: na de derde Buzz</p>
+      </div>
+      <div>
+        <h5>JURIDISCH</h5>
+        <p>Drink met mate. Of niet.</p>
+        <p>Wij zijn geen sportbond.</p>
+        <p>Sandro mag erbuiten gelaten worden.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <p class="mono">© MMXXVI · FLUNKCIE · KEEP IT COMING</p>
+    <p class="mono dim">in piam memoriam vesicae · pagina v1.0 · gemaakt met dorst</p>
+  </div>
+</footer>
+
+<!-- foam splash on click -->
+<div class="splash-host" id="splashHost" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
