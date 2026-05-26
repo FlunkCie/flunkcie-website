@@ -2,19 +2,19 @@
   "heroStats": [
     {
       "num": "14",
-      "lbl": "CONSECUTIVE\nVICTORIES"
+      "lbl": "CONSECUTIVE VICTORIES"
     },
     {
       "num": "∞",
-      "lbl": "CRATES\nBIER /WEEK"
+      "lbl": "BIERKRATTEN /WEEK"
     },
     {
-      "num": "5",
-      "lbl": "ATHLETES\nON ROSTER"
+      "num": "6",
+      "lbl": "ATHLETES ON ROSTER"
     },
     {
       "num": "0",
-      "lbl": "DAGEN SINDS\nLAATS FLUNK"
+      "lbl": "DAGEN SINDS LAATSTE FLUNK"
     }
   ],
   "roster": [
