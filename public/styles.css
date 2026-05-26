@@ -961,6 +961,16 @@ img { display: block; max-width: 100%; }
   gap: 12px;
   font-size: 11px;
 }
+.foot__github {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.foot__github:hover { color: var(--foam); }
 
 /* ===== FOAM SPLASH ===== */
 .splash-host { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
