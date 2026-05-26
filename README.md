@@ -1,6 +1,6 @@
 # FlunkCie™ · Keep it coming.
 
-> De officiële website van de FlunkCie — de enige echte Flunkybal commissie van AEGEE-Amsterdam.
+> De officiële website van de FlunkCie: de enige echte Flunkybal commissie van AEGEE-Amsterdam.
 
 ---
 
@@ -8,9 +8,9 @@
 
 | Laag | Technologie |
 |---|---|
-| Frontend | Vanilla HTML/CSS/JS — geen framework, geen build step |
+| Frontend | Vanilla HTML/CSS/JS: geen framework, geen build step |
 | Backend | Node.js + Express (static files + content API) |
-| Content | `content.json` — platte JSON, gemount als Docker volume |
+| Content | `content.json`: platte JSON, gemount als Docker volume |
 | Deployment | Docker + Docker Compose |
 
 ---
@@ -37,11 +37,11 @@ docker compose up --build
 Beschikbaar op `/admin`. Wachtwoord wordt ingesteld via de `ADMIN_PASSWORD` environment variable (default: `flunkcie`).
 
 Via het admin panel kun je beheren:
-- **Borrels** — kalender met evenementen, datum, locatie en RSVP-status
-- **Roster** — spelerprofielen met foto, stats en bio
-- **Leaderboard** — ranking, accuracy, BPM en recente vorm
-- **Regels** — het officiële FlunkyBall reglement
-- **Hero Stats** — de vier grote getallen op de homepage
+- **Borrels**: kalender met evenementen, datum, locatie en RSVP-status
+- **Roster**: spelerprofielen met foto, stats en bio
+- **Leaderboard**: ranking, accuracy, BPM en recente vorm
+- **Regels**: het officiële FlunkyBall reglement
+- **Hero Stats**: de vier grote getallen op de homepage
 
 Wijzigingen worden direct opgeslagen in `content.json`.
 
@@ -87,7 +87,7 @@ ADMIN_PASSWORD=geheimwachtwoord
 | Method | Endpoint | Beschrijving |
 |---|---|---|
 | `GET` | `/api/content` | Geeft volledige `content.json` terug |
-| `POST` | `/api/content` | Overschrijft `content.json` — vereist `x-admin-password` header |
+| `POST` | `/api/content` | Overschrijft `content.json`: vereist `x-admin-password` header |
 
 ---
 
