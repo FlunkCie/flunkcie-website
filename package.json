@@ -9,6 +9,7 @@
     "docker:down": "docker compose down"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
     "express": "^4.19.2"
   }
 }

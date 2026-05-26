@@ -90,9 +90,15 @@ img { display: block; max-width: 100%; }
   align-items: center;
   gap: 32px;
   padding: 14px 32px;
+  border-bottom: 1px solid var(--line);
+}
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: rgba(11, 11, 14, 0.92);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  z-index: -1;
 }
 .nav__logo { display: flex; align-items: center; gap: 10px; }
 .nav__name { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.04em; }
@@ -309,7 +315,7 @@ img { display: block; max-width: 100%; }
 /* ===== ROSTER ===== */
 .roster {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 .card {
@@ -961,6 +967,11 @@ img { display: block; max-width: 100%; }
   gap: 12px;
   font-size: 11px;
 }
+.foot__social {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
 .foot__github {
   display: flex;
   align-items: center;
@@ -1010,7 +1021,6 @@ img { display: block; max-width: 100%; }
     grid-template-columns: auto 1fr auto auto;
     gap: 12px;
     padding: 12px 20px;
-    position: relative;
   }
   .nav__hamburger { display: block; }
   .nav__links {
@@ -1048,6 +1058,9 @@ img { display: block; max-width: 100%; }
   .manifest { grid-template-columns: 1fr; padding: 60px 20px; }
   .manifest__col--label { position: static; }
   .section { padding: 60px 20px; }
+
+  /* Roster — 2 columns at tablet width */
+  .roster { grid-template-columns: repeat(2, 1fr); }
 
   /* Leaderboard — hide accuracy, keep flunks + bpm + form */
   .board__head, .board__row {
