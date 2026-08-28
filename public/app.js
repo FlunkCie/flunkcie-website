@@ -318,3 +318,33 @@ function initGame() {
 		}
 	});
 }
+
+/* ===== WHATSAPP WIDGET ===== */
+function initWaWidget() {
+	const fab = document.getElementById('waFab');
+	const card = document.getElementById('waCard');
+	const closeBtn = document.getElementById('waClose');
+	if (!fab || !card) return;
+
+	function open() {
+		card.setAttribute('aria-hidden', 'false');
+		fab.setAttribute('aria-expanded', 'true');
+	}
+	function close() {
+		card.setAttribute('aria-hidden', 'true');
+		fab.setAttribute('aria-expanded', 'false');
+	}
+
+	fab.addEventListener('click', () => {
+		card.getAttribute('aria-hidden') === 'true' ? open() : close();
+	});
+	closeBtn.addEventListener('click', close);
+
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && card.getAttribute('aria-hidden') === 'false') close();
+	});
+
+	setTimeout(open, 1800);
+}
+
+initWaWidget();
