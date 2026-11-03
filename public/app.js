@@ -21,7 +21,6 @@ async function init() {
 	initKicWall();
 	initFoamSplash();
 	initHamburger();
-	initGame();
 }
 
 init();
@@ -208,114 +207,12 @@ function initHamburger() {
 function initFoamSplash() {
 	const splashHost = document.getElementById('splashHost');
 	document.addEventListener('click', (e) => {
-		if (e.target.closest('.game__field')) return;
 		const s = document.createElement('div');
 		s.className = 'splash';
 		s.style.left = e.clientX + 'px';
 		s.style.top = e.clientY + 'px';
 		splashHost.appendChild(s);
 		setTimeout(() => s.remove(), 600);
-	});
-}
-
-/* ===== FLUNK-O-METER MINI GAME ===== */
-
-function initGame() {
-	const gField = document.getElementById('gField');
-	const gBall = document.getElementById('gBall');
-	const gFlunk = document.getElementById('gFlunk');
-	const gShot = document.getElementById('gShot');
-	const gHits = document.getElementById('gHits');
-	const gStreak = document.getElementById('gStreak');
-	const gRank = document.getElementById('gRank');
-	const gOverlay = document.getElementById('gOverlay');
-	const gFinal = document.getElementById('gFinal');
-	const gVerdict = document.getElementById('gVerdict');
-	const gRestart = document.getElementById('gRestart');
-
-	let game = { shot: 0, hits: 0, streak: 0, speed: 10.0, dir: 1, x: 0, running: true };
-
-	function tick() {
-		if (!game.running) return;
-		const w = gField.clientWidth - 18;
-		game.x += game.speed * game.dir;
-		if (game.x >= w) { game.x = w; game.dir = -1; }
-		if (game.x <= 0) { game.x = 0; game.dir = 1; }
-		gBall.style.left = game.x + 'px';
-		requestAnimationFrame(tick);
-	}
-	requestAnimationFrame(tick);
-
-	function fire() {
-		if (!game.running || game.shot >= 10) return;
-		game.shot += 1;
-		const center = gField.clientWidth / 2;
-		const hit = Math.abs(game.x + 9 - center) <= 32;
-		if (hit) {
-			game.hits += 1; game.streak += 1; game.speed *= 1.1;
-			flash('#29D87B'); spawnYell('HIT', gFlunk);
-		} else {
-			game.streak = 0;
-			flash('#FF3B30'); spawnYell('MIS', gFlunk);
-		}
-		gShot.textContent = game.shot + '/10';
-		gHits.textContent = game.hits;
-		gStreak.textContent = game.streak;
-		gRank.textContent = rank(game.hits, game.shot);
-		if (game.shot >= 10) end();
-	}
-
-	function flash(color) {
-		gField.style.transition = 'none';
-		gField.style.background = color;
-		gField.style.opacity = '0.55';
-		setTimeout(() => {
-			gField.style.transition = 'background 0.4s, opacity 0.4s';
-			gField.style.background = 'var(--night)';
-			gField.style.opacity = '1';
-		}, 90);
-	}
-
-	function rank(h, s) {
-		if (s < 3) return '—';
-		const p = h / s;
-		if (p >= 0.9) return 'MASTERFLUNKER';
-		if (p >= 0.7) return 'FLUNKMEISTER';
-		if (p >= 0.5) return 'ROOKIE';
-		if (p >= 0.3) return 'TOESCHOUWER';
-		return 'MAG BUZZ HOUDEN';
-	}
-
-	function end() {
-		game.running = false;
-		const r = rank(game.hits, 10);
-		gFinal.textContent = game.hits + '/10';
-		const verdicts = {
-			'MASTERFLUNKER': 'Direct doorlopen naar de bestuurskamer. Pak je jersey.',
-			'FLUNKMEISTER': 'Aangenomen onder voorbehoud van één proefworp tijdens de borrel.',
-			'ROOKIE': 'Hierbij uitgenodigd voor de tryouts. Neem een lever mee.',
-			'TOESCHOUWER': 'Toegang tot de borrel. Niet tot het veld.',
-			'MAG BUZZ HOUDEN': 'Je mag de Buzz vasthouden tijdens de borrel. Niet drinken.'
-		};
-		gVerdict.textContent = verdicts[r] || verdicts['MAG BUZZ HOUDEN'];
-		gOverlay.classList.add('show');
-	}
-
-	function reset() {
-		game = { shot: 0, hits: 0, streak: 0, speed: 10.0, dir: 1, x: 0, running: true };
-		gShot.textContent = '0/10'; gHits.textContent = '0';
-		gStreak.textContent = '0'; gRank.textContent = '—';
-		gOverlay.classList.remove('show');
-		requestAnimationFrame(tick);
-	}
-
-	gFlunk.addEventListener('click', fire);
-	gRestart.addEventListener('click', reset);
-	document.addEventListener('keydown', (e) => {
-		if (e.code === 'Space') {
-			const r = gField.getBoundingClientRect();
-			if (r.top < window.innerHeight && r.bottom > 0) { e.preventDefault(); fire(); }
-		}
 	});
 }
 
